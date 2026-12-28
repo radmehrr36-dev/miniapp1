@@ -1,1 +1,85 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#6d102d"><title>FOCUS | برنامه‌ریز شخصی</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f5f5;color:#29232a;font-family:Tahoma,Arial,sans-serif;line-height:1.9}.top{background:linear-gradient(135deg,#4b0d24,#8d2447);color:white;padding:28px 20px 34px;border-radius:0 0 28px 28px}.brand{font-size:23px;font-weight:bold;letter-spacing:2px}.sub{opacity:.8;font-size:12px}.wrap{padding:18px;max-width:720px;margin:auto}.card{background:white;border:1px solid #eee6e9;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 6px 24px #32101a0b}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{text-align:center;background:#fff;border-radius:14px;padding:12px 5px}.num{font-size:22px;color:#771b3a;font-weight:bold}h2{font-size:17px;margin:4px 0 12px}.muted{color:#857b81;font-size:13px}button{border:0;border-radius:12px;background:#741b3a;color:white;padding:12px 16px;font:inherit;cursor:pointer}input,textarea{width:100%;padding:12px;border:1px solid #e4d9de;border-radius:10px;font:inherit;margin:5px 0 10px}ul{padding-right:20px}.row{display:flex;gap:8px;align-items:center}.row input{flex:1}.task{padding:9px 0;border-bottom:1px solid #f1eaed}.done{text-decoration:line-through;color:#999}.nav{position:sticky;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px;font-size:12px}.nav a{color:#741b3a;text-decoration:none}</style></head><body><header class="top"><div class="brand">FOCUS ✦</div><div class="sub">PERSONAL PLANNER</div><h2 style="margin-top:22px;color:white">سلام، دوست من ✦</h2><div>قدم‌های کوچک، پیشرفت‌های ماندگار.</div></header><main class="wrap"><section class="stats"><div class="stat"><div class="num" id="percent">۰٪</div><small>عملکرد امروز</small></div><div class="stat"><div class="num" id="count">۰</div><small>فعالیت‌ها</small></div><div class="stat"><div class="num" id="doneCount">۰</div><small>تکمیل‌شده</small></div></section><section class="card"><h2>برنامه امروز</h2><div class="muted" id="today"></div><div id="tasks"></div><div class="row"><input id="taskInput" placeholder="فعالیت جدید..."><button onclick="addTask()">افزودن</button></div></section><section class="card"><h2>یادداشت روزانه</h2><textarea id="note" rows="4" placeholder="امروز چه چیزی خوب پیش رفت؟"></textarea><button onclick="saveNote()">ذخیره یادداشت</button><span id="saved" class="muted"></span></section><section class="card"><h2>تقویم و برنامه‌های آینده</h2><input id="eventDate" type="date"><input id="eventName" placeholder="عنوان رویداد"><button onclick="addEvent()">ثبت رویداد</button><div id="events"></div></section></main><nav class="nav"><a href="#">⌂ خانه</a><a href="#tasks">☑ برنامه</a><a href="#events">▦ رویدادها</a><a href="#note">✎ یادداشت</a></nav><script>const $=id=>document.getElementById(id);let tasks=JSON.parse(localStorage.tasks||'[]'),events=JSON.parse(localStorage.events||'[]');$('today').textContent=new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date());function render(){ $('tasks').innerHTML=tasks.map((t,i)=>'<div class="task"><label><input style="width:auto" type="checkbox" '+(t.done?'checked':'')+' onchange="toggle('+i+')"><span class="'+(t.done?'done':'')+'">'+esc(t.name)+'</span></label> <button style="float:left;padding:4px 9px" onclick="removeTask('+i+')">×</button></div>').join('');let d=tasks.filter(x=>x.done).length;$('count').textContent=tasks.length;$('doneCount').textContent=d;$('percent').textContent=(tasks.length?Math.round(d/tasks.length*100):0)+'٪';$('events').innerHTML=events.map(e=>'<p>📅 '+esc(e.date)+' — '+esc(e.name)+'</p>').join('');localStorage.tasks=JSON.stringify(tasks);localStorage.events=JSON.stringify(events)}function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function addTask(){let v=$('taskInput').value.trim();if(v){tasks.push({name:v,done:false});$('taskInput').value='';render()}}function toggle(i){tasks[i].done=!tasks[i].done;render()}function removeTask(i){tasks.splice(i,1);render()}function addEvent(){let name=$('eventName').value.trim(),date=$('eventDate').value;if(name&&date){events.push({name,date});$('eventName').value='';render()}}function saveNote(){localStorage.note=$('note').value;$('saved').textContent='ذخیره شد ✓'}$('note').value=localStorage.note||'';render();</script></body></html>
+FOCUS | برنامه‌ریز شخصی
+✦
+FOCUSPERSONAL PLANNER
+⚙
+امروز،
+سلام، دوست من ✦
+قدم‌های کوچک، پیشرفت‌های ماندگار.
+ف
+۰٪عملکرد امروز
+▣
+۰ فعالیتتکمیل‌شده امروز
+↗
+۰ روزروزهای پایبندی
+YOUR ROUTINE
+برنامه امروز
+با یک قدم کوچک شروع کن.
+مدیریت برنامه ←
+◉ شروع تمرکز✎ یادداشت روز
+＋ افزودن فعالیت جدید
+✧
+یادآوری امروز
+پیشرفت از انجام قدم بعدی شروع می‌شود.
+مرور کوتاه روز
+بازتاب روزانه
+امروز چه چیزی خوب پیش رفت و چه چیزی را فردا بهتر می‌کنی؟
+ذخیره یادداشت
+BUILD YOUR ROUTINE
+برنامه‌ریزی
+برنامه پایه‌ات را آگاهانه طراحی کن.
+＋ فعالیت
+برنامه فعال
+برای هر فعالیت، ساعت و مدت و روزهای دلخواه هفته را جداگانه انتخاب کن؛ مثلاً فقط شنبه و دوشنبه.
+تاریخچه نسخه‌های برنامه
+هیچ تغییری بی‌دلیل و بی‌سابقه ثبت نمی‌شود.
+YOUR TIME & PLANS
+تقویم و برنامه‌های آینده
+قرارها، سفرها، استراحت و اتفاق‌های مهم زندگی.
+＋ رویداد
+‹›
+رفتن به امروز
+برنامه‌های این روز
+＋ ثبت برنامه
+رویدادهای پیشِ‌رو
+قرارها و برنامه‌هایی که برای روزهای بعد ثبت کرده‌ای.
+تبدیل تاریخ قمری به شمسی
+تاریخ قمریِ ام‌القری را وارد کن تا معادل شمسی آن نمایش داده شود. تبدیل بر اساس تقویم دستگاه انجام می‌شود.
+تاریخ قمری (سال-ماه-روز)
+تبدیل به شمسی
+PERFORMANCE REVIEW
+گزارش عملکرد
+تصویر واقعی از روند پیشرفتت.
+بازه گزارش۷ روز گذشته۳۰ روز گذشته۹۰ روز گذشتهتمام مدتبازه دلخواه
+از تاریخ
+تا تاریخ
+میانگین پایبندی۰٪در بازه انتخابی
+فعالیت‌های تکمیل‌شده۰ثبت موفق
+موارد انجام‌نشده۰نیازمند بررسی
+تغییرات برنامه۰نسخه‌های ثبت‌شده
+روند پایبندی روزانه
+درصد تکمیل فعالیت‌ها
+دلایل ثبت‌شده برای عدم اجرا
+↓ دریافت گزارش Excel (CSV)
+ذخیره نسخه پشتیبان اطلاعات
+YOUR ACTIVITY LOG
+تاریخچه کامل
+ثبت رویدادها و تصمیم‌ها به ترتیب زمان.
+همه رویدادهافعالیت‌های موفقعدم اجرا و تخلفتغییر برنامه
+PREFERENCES
+تنظیمات
+کنترل اطلاعات و تجربه استفاده.
+پروفایل
+نام نمایشی
+ذخیره نام
+یادآوری‌ها
+برای دریافت اعلان، اجازه مرورگر را فعال کن. یادآوری خودکار در نسخه وب به باز بودن برنامه وابسته است.
+فعال‌سازی اعلان مرورگر
+مدیریت اطلاعات
+تهیه نسخه پشتیبان JSONبازیابی نسخه پشتیبانخروجی گزارش Excel (CSV)
+درباره فوکوس
+نسخه مستقل و آفلاین‌پذیر برنامه‌ریز شخصی. اطلاعات این نسخه در حافظه مرورگر همین دستگاه ذخیره می‌شود.
+FOCUS · PERSONAL PLANNER
+⌂خانه▦تقویم▥گزارش‌ها☑برنامه‌ریزی▤تاریخچه♙بیشتر
+افزودن فعالیت
+×
+انصرافذخیره
